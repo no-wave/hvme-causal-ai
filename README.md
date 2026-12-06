@@ -1,5 +1,8 @@
 # 인과추론 3: Hvme Causal AI 쿡북 with Python
 
+<img src="https://github.com/no-wave/hvme-causal-ai/blob/main/causal-inference3.png" width="500" height="707"/>
+
+
 『인과추론 3: Hvme Causal AI 쿡북 with Python』의 실습 저장소입니다. 책의 장마다 Jupyter 노트북이 하나씩 있습니다.
 
 이 책은 오픈소스 인과 AI 라이브러리 [hvme](https://github.com/namuax/hvme)(「흄」으로 읽음) 0.1.2를 씁니다. hvme는 인과 지식을 그래프 파일(HCG)에 담고 계산은 모두 기호 인과 엔진에 맡깁니다. 언어 모델은 문서·질문·답 사이의 번역만 합니다. 실습은 이 흐름을 따라 표와 문서에서 인과 그래프를 만들고, 검증하고, 효과를 식별·추정·반박한 뒤 자연어 질문과 에이전트로 넓혀 갑니다.
