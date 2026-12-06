@@ -15,7 +15,7 @@
 |---|---|---|
 | 1 | 인과추론 1: Causal Inference & ML Python 쿡북 | [no-wave/causal-inference-ml](https://github.com/no-wave/causal-inference-ml) |
 | 2 | 인과추론 2: LLM Causal Agent Python 쿡북 | [no-wave/causal-llm-agent](https://github.com/no-wave/causal-llm-agent) |
-| 3 | 인과추론 3: Hvme Causal AI 쿡북 with Python | 이 저장소 |
+| 3 | 인과추론 3: Hvme Causal AI 쿡북 with Python | https://github.com/no-wave/hvme-causal-ai/ 이 저장소 |
 
 ## 폴더 구성
 
