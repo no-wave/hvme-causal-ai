@@ -9,13 +9,13 @@
 
 데모 시나리오는 참 그래프와 참값을 알고 있어서 실습 결과가 맞았는지 바로 대조할 수 있습니다. 대부분의 노트북은 GPU, API 키, 모델 내려받기 없이 노트북 CPU에서 몇 초에서 몇 분 안에 끝납니다.
 
-## 시리즈
+## 인과추론 Causal Inference 시리즈
 
 | 권 | 제목 | 실습 저장소 |
 |---|---|---|
 | 1 | 인과추론 1: Causal Inference & ML Python 쿡북 | [no-wave/causal-inference-ml](https://github.com/no-wave/causal-inference-ml) |
 | 2 | 인과추론 2: LLM Causal Agent Python 쿡북 | [no-wave/causal-llm-agent](https://github.com/no-wave/causal-llm-agent) |
-| 3 | 인과추론 3: Hvme Causal AI 쿡북 with Python | https://github.com/no-wave/hvme-causal-ai/ 이 저장소 |
+| 3 | 인과추론 3: Hvme Causal AI 쿡북 with Python | 이 저장소 |
 
 ## 폴더 구성
 
