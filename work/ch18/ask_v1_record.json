@@ -1,0 +1,287 @@
+{
+ "meta": {
+  "record": "ask_v1",
+  "hvme": "0.1.2",
+  "transformers": "5.25.0",
+  "python": "3.13.5",
+  "machine": "Darwin arm64",
+  "created_utc": "2026-12-02 15:40",
+  "env": {
+   "HVME_LM": "namuax/hvme-lm-4b",
+   "HVME_LM_DEVICE": "cpu",
+   "HVME_FAST_DEVICE": "cpu",
+   "HF_HUB_OFFLINE": "1"
+  },
+  "router": "namuax/hvme-router-4b",
+  "router_threshold": 0.9,
+  "scenario": "marketing",
+  "seed": 0,
+  "graph_id": "ch18-marketing",
+  "treatment": "ad_spend",
+  "outcome": "sales",
+  "seconds": 3683.9,
+  "note": "api.ask_v1 1회 실행(라우터 4B와 LM 4B를 한 프로세스에 적재)",
+  "question": "광고비를 늘리면 매출이 오르는가?",
+  "loaded_models": [
+   "lm",
+   "router"
+  ]
+ },
+ "result": {
+  "kind": "ate",
+  "treatment": "ad_spend",
+  "outcome": "sales",
+  "identification": "백도어 조정",
+  "answer": "광고비를 1로 바꾸면 매출=1일 확률이 +0.202 (95% 구간 +0.180 ~ +0.224)만큼 달라진다. 즉 광고비는 매출을 높인다.",
+  "estimates": {
+   "ate": {
+    "value": 0.20175837354094922,
+    "ci": [
+     0.18041556896993338,
+     0.22449255098990165
+    ]
+   }
+  },
+  "graph_sensitivity": {
+   "alternative_graphs": 15,
+   "sign_flipped": 0,
+   "effect_vanished": 0,
+   "breaks_with_hidden_confounder": true
+  },
+  "key_assumption": "조정 집합 {전환율, 계절 수요}이 광고비–매출 사이 교란 경로를 모두 막는다(그 밖의 숨은 교란이 없다).",
+  "route": {
+   "question": "광고비를 늘리면 매출이 오르는가?",
+   "rung": 2,
+   "kind": "ate",
+   "confidence": 0.9995629072941852,
+   "fast_rung": 2,
+   "probs": [
+    0.0001,
+    0.9996,
+    0.0004
+   ],
+   "router": "fast"
+  },
+  "lm_check": {
+   "lm_answer": "yes",
+   "engine_ate": 0.20175837354094922,
+   "engine_sign": "+",
+   "agree": true,
+   "n_tool_calls": 1,
+   "tool_results": [
+    "P(sales=high | do(ad spend=high)) = 0.5807\nP(sales=high | do(ad spend=low)) = 0.3789\nvalue = P(sales=high | do(ad spend=high)) − P(sales=high | do(ad spend=low)) = +0.2018"
+   ],
+   "prompt_nodes": [
+    "season",
+    "ad_spend",
+    "discount",
+    "web_traffic",
+    "conversion",
+    "sales"
+   ],
+   "latent": []
+  },
+  "question": "광고비를 늘리면 매출이 오르는가?",
+  "strategy": "backdoor",
+  "parser": "rules",
+  "mediators": [],
+  "expression": "Σ_{conversion,season} P(sales|ad_spend,conversion,season) P(conversion,season)",
+  "adjustment": [
+   "conversion",
+   "season"
+  ],
+  "paths": [
+   [
+    {
+     "edge": "ad_spend→sales",
+     "status": "hypothesis",
+     "confidence": 0.8,
+     "sign": "+",
+     "evidence": [
+      "data"
+     ],
+     "quote": ""
+    }
+   ],
+   [
+    {
+     "edge": "ad_spend→web_traffic",
+     "status": "hypothesis",
+     "confidence": 0.8,
+     "sign": "+",
+     "evidence": [
+      "data"
+     ],
+     "quote": ""
+    },
+    {
+     "edge": "web_traffic→sales",
+     "status": "hypothesis",
+     "confidence": 0.8,
+     "sign": "+",
+     "evidence": [
+      "data"
+     ],
+     "quote": ""
+    }
+   ]
+  ],
+  "backdoor_paths": [
+   [
+    "ad_spend",
+    "season",
+    "sales"
+   ],
+   [
+    "ad_spend",
+    "season",
+    "discount",
+    "conversion",
+    "sales"
+   ]
+  ],
+  "refutation": [
+   {
+    "test": "placebo_treatment",
+    "expected": 0.0,
+    "new_value": -0.021022673142610984,
+    "estimate": 0.20175837354094922,
+    "tolerance": 0.02327245194897589,
+    "passed": true
+   },
+   {
+    "test": "random_common_cause",
+    "expected": 0.20175837354094922,
+    "new_value": 0.20163501709101894,
+    "estimate": 0.20175837354094922,
+    "tolerance": 0.02327245194897589,
+    "passed": true
+   },
+   {
+    "test": "data_subset",
+    "expected": 0.20175837354094922,
+    "new_value": 0.20107943197170552,
+    "estimate": 0.20175837354094922,
+    "tolerance": 0.02327245194897589,
+    "passed": true
+   }
+  ],
+  "sensitivity_table": [
+   {
+    "scenario": "삭제 ad_spend→sales (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion,season",
+    "value": 0.20175837354094922
+   },
+   {
+    "scenario": "삭제 ad_spend→web_traffic (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion,season,web_traffic",
+    "value": 0.09971568378937276
+   },
+   {
+    "scenario": "반전 web_traffic→ad_spend (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion,season,web_traffic",
+    "value": 0.09971568378937276
+   },
+   {
+    "scenario": "삭제 conversion→sales (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "season",
+    "value": 0.19989201667096224
+   },
+   {
+    "scenario": "반전 sales→conversion (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "season",
+    "value": 0.19989201667096224
+   },
+   {
+    "scenario": "삭제 discount→conversion (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion,season",
+    "value": 0.20175837354094922
+   },
+   {
+    "scenario": "반전 conversion→discount (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion,season",
+    "value": 0.20175837354094922
+   },
+   {
+    "scenario": "삭제 discount→satisfaction (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion,season",
+    "value": 0.20175837354094922
+   },
+   {
+    "scenario": "반전 satisfaction→discount (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion,season",
+    "value": 0.20175837354094922
+   },
+   {
+    "scenario": "삭제 season→ad_spend (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion,season",
+    "value": 0.20175837354094922
+   },
+   {
+    "scenario": "반전 ad_spend→season (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "",
+    "value": 0.32078466095964564
+   },
+   {
+    "scenario": "삭제 season→discount (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion,season",
+    "value": 0.20175837354094922
+   },
+   {
+    "scenario": "반전 discount→season (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion,season",
+    "value": 0.20175837354094922
+   },
+   {
+    "scenario": "삭제 season→sales (hypothesis)",
+    "strategy": "backdoor",
+    "variables": "conversion",
+    "value": 0.313198348413199
+   },
+   {
+    "scenario": "숨은 교란 _U→ad_spend,sales",
+    "strategy": "not_identified",
+    "variables": "",
+    "value": NaN
+   }
+  ],
+  "assumptions": [
+   "그래프 'ch18-marketing'가 참 인과 구조를 담고 있다(활성 엣지 10개).",
+   "조정 집합 {conversion, season}이 ad_spend–sales 사이 교란 경로를 모두 막는다(그 밖의 숨은 교란이 없다).",
+   "양수성: 조정 변수의 모든 층에 처치·비처치 단위가 모두 있다.",
+   "검증(verified)되지 않은 엣지에 기댄다: ad_spend→sales, ad_spend→web_traffic, discount→conversion, web_traffic→sales.",
+   "SUTVA: 한 단위의 처치가 다른 단위의 결과에 영향을 주지 않는다."
+  ],
+  "experiment": {
+   "value": 0.196,
+   "ci": [
+    0.15914351360623785,
+    0.23181594966219388
+   ],
+   "n": 3000,
+   "observed_ci": [
+    0.18041556896993338,
+    0.22449255098990165
+   ],
+   "consistent": true,
+   "edge_evidence": true
+  },
+  "narrative": "",
+  "draft": "",
+  "issues": null,
+  "markdown": "## 질문: 광고비를 늘리면 매출이 오르는가?\n\n**답**: 광고비를 1로 바꾸면 매출=1일 확률이 +0.202 (95% 구간 +0.180 ~ +0.224)만큼 달라진다. 즉 광고비는 매출을 높인다.\n\n- 유형: 개입 효과(ATE) (Rung 2), 처치 `ad_spend` → 결과 `sales` — 질의 분석: rules\n- 식별: 백도어 조정 — `Σ_{conversion,season} P(sales|ad_spend,conversion,season) P(conversion,season)`\n- 그래프 검증(L1·L2): **pass** (LMC 검정 30개, 강한 위반 0개)\n- 실험 대조(L4): 실험 효과 +0.196 (95% 구간 +0.159 ~ +0.232), 관찰 추정 구간과 일치\n\n### 근거 경로\nad_spend → sales  \n  ad_spend→sales [hypothesis, 0.80, data]\nad_spend → web_traffic → sales  \n  ad_spend→web_traffic [hypothesis, 0.80, data]; web_traffic→sales [hypothesis, 0.80, data]\n\n교란 경로(백도어): ad_spend – season – sales; ad_spend – season – discount – conversion – sales\n\n### 반박 테스트\n| 테스트 | 기대값 | 새 값 | 통과 |\n|---|---|---|---|\n| placebo_treatment | +0.000 | -0.021 | 예 |\n| random_common_cause | +0.202 | +0.202 | 예 |\n| data_subset | +0.202 | +0.201 | 예 |\n\n### 그래프 민감도 (L5)\n대안 그래프 15개 중 14개에서 식별되었다. 대표 수치 범위 +0.100 ~ +0.321, 원래 95% 구간 안 10개, 부호가 뒤집힌 대안 0개, 효과가 0이 된 대안 0개.\n식별이 깨지는 경우: 숨은 교란 _U→ad_spend,sales.\n\n| 시나리오 | 전략 | 변수 | 값 |\n|---|---|---|---|\n| 삭제 ad_spend→sales (hypothesis) | backdoor | conversion,season | +0.202 |\n| 삭제 ad_spend→web_traffic (hypothesis) | backdoor | conversion,season,web_traffic | +0.100 |\n| 반전 web_traffic→ad_spend (hypothesis) | backdoor | conversion,season,web_traffic | +0.100 |\n| 삭제 conversion→sales (hypothesis) | backdoor | season | +0.200 |\n| 반전 sales→conversion (hypothesis) | backdoor | season | +0.200 |\n| 삭제 discount→conversion (hypothesis) | backdoor | conversion,season | +0.202 |\n| 반전 conversion→discount (hypothesis) | backdoor | conversion,season | +0.202 |\n| 삭제 discount→satisfaction (hypothesis) | backdoor | conversion,season | +0.202 |\n| 반전 satisfaction→discount (hypothesis) | backdoor | conversion,season | +0.202 |\n| 삭제 season→ad_spend (hypothesis) | backdoor | conversion,season | +0.202 |\n| 반전 ad_spend→season (hypothesis) | backdoor |  | +0.321 |\n| 삭제 season→discount (hypothesis) | backdoor | conversion,season | +0.202 |\n| 반전 discount→season (hypothesis) | backdoor | conversion,season | +0.202 |\n| 삭제 season→sales (hypothesis) | backdoor | conversion | +0.313 |\n| 숨은 교란 _U→ad_spend,sales | not_identified |  | NaN |\n\n### 가정\n1. 그래프 'ch18-marketing'가 참 인과 구조를 담고 있다(활성 엣지 10개).\n2. 조정 집합 {conversion, season}이 ad_spend–sales 사이 교란 경로를 모두 막는다(그 밖의 숨은 교란이 없다).\n3. 양수성: 조정 변수의 모든 층에 처치·비처치 단위가 모두 있다.\n4. 검증(verified)되지 않은 엣지에 기댄다: ad_spend→sales, ad_spend→web_traffic, discount→conversion, web_traffic→sales.\n5. SUTVA: 한 단위의 처치가 다른 단위의 결과에 영향을 주지 않는다.\n### Hvme-LM 검증\n\nHvme-LM(tool 모드)이 같은 그래프와 데이터로 적합한 확률표를 읽고 따로 풀었다. 답: **yes**, 엔진 ATE +0.202 → **일치**. 도구 호출 1번.\n"
+ }
+}

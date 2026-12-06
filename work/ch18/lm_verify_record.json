@@ -1,0 +1,45 @@
+{
+ "meta": {
+  "record": "lm_verify",
+  "hvme": "0.1.2",
+  "transformers": "5.25.0",
+  "python": "3.13.5",
+  "machine": "Darwin arm64",
+  "created_utc": "2026-12-02 14:38",
+  "env": {
+   "HVME_LM": "namuax/hvme-lm-4b",
+   "HVME_LM_DEVICE": "cpu",
+   "HVME_FAST_DEVICE": "cpu",
+   "HF_HUB_OFFLINE": "1"
+  },
+  "router": "namuax/hvme-router-4b",
+  "router_threshold": 0.9,
+  "scenario": "marketing",
+  "seed": 0,
+  "graph_id": "ch18-marketing",
+  "treatment": "ad_spend",
+  "outcome": "sales",
+  "seconds": 4066.8,
+  "note": "같은 설정의 api.lm_verify 1회 실행(탐색 실행)에서 받은 trace를 route.lm_verify 의 정리 규칙으로 다시 묶었다"
+ },
+ "result": {
+  "lm_answer": "yes",
+  "engine_ate": 0.20175837354094922,
+  "engine_sign": "+",
+  "agree": true,
+  "n_tool_calls": 1,
+  "tool_results": [
+   "P(sales=high | do(ad spend=high)) = 0.5807\nP(sales=high | do(ad spend=low)) = 0.3789\nvalue = P(sales=high | do(ad spend=high)) − P(sales=high | do(ad spend=low)) = +0.2018"
+  ],
+  "trace": "1) Variables (states): season(high/low), ad spend(high/low), discount(high/low), web traffic(high/low), conversion(high/low), sales(high/low). Direct causal edges: season → ad spend, season → discount, season → sales, ad spend → sales, ad spend → web traffic, discount → conversion, web traffic → sales, conversion → sales.\n2) Query type: average treatment effect, ATE (Rung 2). Compared: treatment ad spend=high, baseline ad spend=low, outcome sales=high; the question asks whether the value is positive (an increase).\n3) Estimand: P(sales=high | do(ad spend=high)) − P(sales=high | do(ad spend=low)) (the interventional distributions follow from back-door adjustment (on the parents) or the truncated factorization). Probabilities are given, so compute it with causal_engine, passing the 23 given probabilities unchanged.\n\n<tool_call>\n<function=causal_engine>\n<parameter=variables>\n{\"season\": [\"high\", \"low\"], \"ad spend\": [\"high\", \"low\"], \"discount\": [\"high\", \"low\"], \"web traffic\": [\"high\", \"low\"], \"conversion\": [\"high\", \"low\"], \"sales\": [\"high\", \"low\"]}\n</parameter>\n<parameter=graph>\n[\"season -> ad spend\", \"season -> discount\", \"season -> sales\", \"ad spend -> sales\", \"ad spend -> web traffic\", \"discount -> conversion\", \"web traffic -> sales\", \"conversion -> sales\"]\n</parameter>\n<parameter=probabilities>\n[\"P(season=high) = 0.40\", \"P(ad spend=high | season=low) = 0.28\", \"P(ad spend=high | season=high) = 0.67\", \"P(discount=high | season=low) = 0.32\", \"P(discount=high | season=high) = 0.60\", \"P(web traffic=high | ad spend=low) = 0.26\", \"P(web traffic=high | ad spend=high) = 0.69\", \"P(conversion=high | discount=low) = 0.29\", \"P(conversion=high | discount=high) = 0.65\", \"P(sales=high | ad spend=low, conversion=low, season=low, web traffic=low) = 0.12\", \"P(sales=high | ad spend=high, conversion=low, season=low, web traffic=low) = 0.22\", \"P(sales=high | ad spend=low, conversion=high, season=low, web traffic=low) = 0.29\", \"P(sales=high | ad spend=high, conversion=high, season=low, web traffic=low) = 0.38\", \"P(sales=high | ad spend=low, conversion=low, season=high, web traffic=low) = 0.41\", \"P(sales=high | ad spend=high, conversion=low, season=high, web traffic=low) = 0.51\", \"P(sales=high | ad spend=low, conversion=high, season=high, web traffic=low) = 0.62\", \"P(sales=high | ad spend=high, conversion=high, season=high, web traffic=low) = 0.75\", \"P(sales=high | ad spend=low, conversion=low, season=low, web traffic=high) = 0.31\", \"P(sales=high | ad spend=high, conversion=low, season=low, web traffic=high) = 0.42\", \"P(sales=high | ad spend=low, conversion=high, season=low, web traffic=high) = 0.55\", \"P(sales=high | ad spend=high, conversion=high, season=low, web traffic=high) = 0.72\", \"P(sales=high | ad spend=low, conversion=low, season=high, web traffic=high) = 0.65\", \"P(sales=high | ad spend=high, conversion=low, season=high, web traffic=high) = 0.73\", \"P(sales=high | ad spend=low, conversion=high, season=high, web traffic=high) = 0.86\", \"P(sales=high | ad spend=high, conversion=high, season=high, web traffic=high) = 0.90\"]\n</parameter>\n<parameter=query>\nate\n</parameter>\n<parameter=treatment>\n{\"ad spend\": \"high\"}\n</parameter>\n<parameter=baseline>\n{\"ad spend\": \"low\"}\n</parameter>\n<parameter=outcome>\n{\"sales\": \"high\"}\n</parameter>\n</function>\n</tool_call>\n<tool_response>\nP(sales=high | do(ad spend=high)) = 0.5807\nP(sales=high | do(ad spend=low)) = 0.3789\nvalue = P(sales=high | do(ad spend=high)) − P(sales=high | do(ad spend=low)) = +0.2018\n</tool_response>\n4) The engine value is +0.2018, which is positive. The question asks about an increase (positive), so the answer is yes.\nFinal answer: yes",
+  "prompt_nodes": [
+   "season",
+   "ad_spend",
+   "discount",
+   "web_traffic",
+   "conversion",
+   "sales"
+  ],
+  "latent": []
+ }
+}

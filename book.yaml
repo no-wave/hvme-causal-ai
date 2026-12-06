@@ -1,0 +1,7 @@
+# 이 파일은 노트북이 저장소 루트를 찾는 표지다.
+# 노트북은 현재 폴더에서 위로 올라가며 book.yaml 이 있는 폴더를 루트로 삼고
+# 그 아래 work/ 를 HVME_HOME(그래프·검증 결과가 쌓이는 곳)으로 쓴다. 지우거나 옮기지 않는다.
+title: "인과추론 3: Hvme Causal AI 쿡북 with Python"
+hvme: "0.1.2"
+notebooks: ./
+hvme_home: work/

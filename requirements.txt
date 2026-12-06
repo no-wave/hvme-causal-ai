@@ -1,0 +1,20 @@
+# 인과추론 3: Hvme Causal AI 쿡북 with Python — 실습 의존성
+# 책과 같은 결과를 내려면 hvme 버전을 바꾸지 않는다.
+# 점검 환경: Python 3.13.5, macOS(Apple Silicon) CPU
+
+# hvme 본체와 선택 의존성
+#   mcp   : 20·21장 MCP 서버와 에이전트 스킬
+#   hf    : 16~18장 Fast 판정·Rung 라우터·인과 LM(torch, transformers, accelerate)
+#   bench : 부록 B 벤치마크(pgmpy)
+hvme[mcp,hf,bench]==0.1.2
+
+# 노트북 실행
+jupyter
+nbformat
+
+# 아래는 hvme 가 함께 설치한다. 책을 점검한 버전을 적어 둔다
+# networkx==3.7  numpy==2.5.5  pandas==3.1.2  scipy==1.18.1
+# torch==2.15.0  transformers==5.25.0  accelerate==1.16.0  mcp==1.30.0
+
+# 19장 vLLM 서버에 붙는 클라이언트가 필요할 때만 주석을 푼다(GPU 서버 쪽 설치는 19장 참고)
+# hvme[vllm]==0.1.2
